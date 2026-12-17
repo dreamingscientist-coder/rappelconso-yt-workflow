@@ -25,5 +25,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
+          mkdir -p review data   # tránh lỗi 128 khi thiếu thư mục
           git add review data
           git diff --cached --quiet || (git commit -m "Cap nhat recall" && git pull --rebase && git push)
